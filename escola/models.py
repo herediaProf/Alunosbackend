@@ -1,28 +1,41 @@
+# This is an auto-generated Django model module.
+# You'll have to do the following manually to clean this up:
+#   * Rearrange models' order
+#   * Make sure each model has one field with primary_key=True
+#   * Make sure each ForeignKey and OneToOneField has `on_delete` set to the desired behavior
+#   * Remove `managed = False` lines if you wish to allow Django to create, modify, and delete the table
+# Feel free to rename the models, but don't rename db_table values or field names.
 from django.db import models
 
 
-class Aluno(models.Model):
-    nome = models.CharField(max_length=150)
-    email = models.EmailField(unique=True)
-    matricula = models.CharField(max_length=20, unique=True)
-    criado_em = models.DateTimeField(auto_now_add=True)
+class Alunos(models.Model):
+    nome = models.CharField(max_length=100)
+    email = models.CharField(unique=True, max_length=100)
+    curso = models.ForeignKey('Cursos', models.DO_NOTHING, blank=True, null=True)
+    matricula = models.CharField(unique=True, max_length=20)
+    criado_em = models.DateTimeField(blank=True, null=True)
 
-    def __str__(self):
-        return self.nome
+    class Meta:
+        managed = False
+        db_table = 'alunos'
 
 
-class MetricaDesempenho(models.Model):
-    # Relacionamento 1:N (Um aluno tem várias métricas)
-    aluno = models.ForeignKey(Aluno, on_delete=models.CASCADE, related_name="metricas")
+class Cursos(models.Model):
+    nome = models.CharField(max_length=100)
+    duracao_horas = models.IntegerField()
+
+    class Meta:
+        managed = False
+        db_table = 'cursos'
+
+
+class MetricasDesempenho(models.Model):
+    aluno = models.ForeignKey(Alunos, models.DO_NOTHING, blank=True, null=True)
     disciplina = models.CharField(max_length=100)
     nota = models.DecimalField(max_digits=5, decimal_places=2)
     frequencia_porcentagem = models.IntegerField()
     data_avaliacao = models.DateField()
 
-    # Regra de Negócio incorporada no modelo
-    @property
-    def aprovado(self):
-        return self.nota >= 7.0 and self.frequencia_porcentagem >= 75
-
-    def __str__(self):
-        return f"{self.aluno.nome} - {self.disciplina}: {self.nota}"
+    class Meta:
+        managed = False
+        db_table = 'metricas_desempenho'
