@@ -1,6 +1,9 @@
 from rest_framework import viewsets
-from .models import Aluno, MetricaDesempenho
-from .serializers import AlunoSerializer, MetricaDesempenhoSerializer
+from .models import Aluno, MetricasDesempenho  # Corrigido para MetricasDesempenho
+from .serializers import (
+    AlunoSerializer,
+    MetricaDesempenhoSerializer,
+)  # Corrigido para MetricaDesempenhoSerializer
 
 
 class AlunoViewSet(viewsets.ModelViewSet):
@@ -14,5 +17,9 @@ class AlunoViewSet(viewsets.ModelViewSet):
 
 
 class MetricaDesempenhoViewSet(viewsets.ModelViewSet):
-    queryset = MetricaDesempenho.objects.all()
+    """
+    Esta ViewSet gerencia os endpoints da API para as Métricas de Desempenho escolar.
+    """
+
+    queryset = MetricasDesempenho.objects.all()
     serializer_class = MetricaDesempenhoSerializer

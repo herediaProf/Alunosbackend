@@ -1,20 +1,19 @@
 from rest_framework import serializers
-from .models import Aluno, MetricaDesempenho
+from .models import Aluno, MetricasDesempenho  # Ajustado para MetricasDesempenho
 
 
 class AlunoSerializer(serializers.ModelSerializer):
-    # Campo calculado dinamicamente que criamos no models.py
     class Meta:
         model = Aluno
         fields = ["id", "nome", "email", "matricula", "criado_em"]
 
 
 class MetricaDesempenhoSerializer(serializers.ModelSerializer):
-    # Traz o status de aprovação calculado pela nossa regra de negócio @property
+    # Traz o status de aprovação calculado pela regra de negócio @property do model
     aprovado = serializers.ReadOnlyField()
 
     class Meta:
-        model = MetricaDesempenho
+        model = MetricasDesempenho  # Ajustado para apontar para o modelo correto
         fields = [
             "id",
             "aluno",
